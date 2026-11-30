@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 670412965}
   - component: {fileID: 670412964}
   m_Layer: 0
-  m_Name: PLayer
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -286,8 +286,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c346a22e2cb4cfa499222b945ccec57e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMovement
-  moveDuration: 0.2
+  moveDelay: 0.2
   tileSize: 1
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!212 &670412965
 SpriteRenderer:
   serializedVersion: 3
