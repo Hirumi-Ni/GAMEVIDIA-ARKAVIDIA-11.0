@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beace9845efac044baee8c0d8e874be5, type: 3}
+  m_Name: NOT_Gate
+  m_EditorClassIdentifier: Assembly-CSharp::NodeItem
+  type: 6
+  icon: {fileID: 21300000, guid: 52b4a8f0c136f994e9455bfba76b3322, type: 3}
+  tooltip: Jika tak masuk logika
+  prefab: {fileID: 7729343540008289471, guid: 412dac41af906b2499c2dcbc9dea2632, type: 3}

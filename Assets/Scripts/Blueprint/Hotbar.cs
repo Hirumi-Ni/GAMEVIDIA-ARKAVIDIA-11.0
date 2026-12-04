@@ -1,36 +1,46 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class Hotbar : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class Hotbar : MonoBehaviour
 {
     [SerializeField] RectTransform panel;
     [SerializeField] float shownY = 80f;
-    [SerializeField] float hiddenY = -20f;
+    [SerializeField] float hiddenY = -120f;
     [SerializeField] HotbarSlot[] slots;
 
     void Awake() => SetY(hiddenY);
 
-    public void OnPointerEnter(PointerEventData e) => SetY(shownY);
-
-    public void OnPointerExit(PointerEventData e)
+    void OnEnable()
     {
-        // Tetap terbuka selama pemain sedang menyeret node
-        if (!AnyDragging()) SetY(hiddenY);
+        GameManager.StateChanged += OnStateChanged;
+        LevelHotbarSetup.OnHotbarLoaded += Load;
+
+        if (LevelHotbarSetup.LastLoaded.HasValue)
+        {
+            var data = LevelHotbarSetup.LastLoaded.Value;
+            Load(data.items, data.counts);
+        }
+    }
+
+    void OnDisable()
+    {
+        GameManager.StateChanged -= OnStateChanged;
+        LevelHotbarSetup.OnHotbarLoaded -= Load;
+    }
+
+    void OnStateChanged(GameState state)
+    {
+        SetY(state == GameState.Blueprint ? shownY : hiddenY);
     }
 
     void SetY(float y) => panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, y);
 
-    bool AnyDragging()
-    {
-        foreach (var s in slots)
-            if (s.IsDragging) return true;
-        return false;
-    }
-
-    // Dipanggil dari LevelManager saat level dimuat
     public void Load(NodeItem[] items, int[] counts)
     {
         for (int i = 0; i < slots.Length; i++)
-            slots[i].Set(i < items.Length ? items[i] : null, i < counts.Length ? counts[i] : 0);
+        {
+            if (slots[i] == null) continue;
+            bool hasEntry = items != null && counts != null && i < items.Length && i < counts.Length;
+            slots[i].Set(hasEntry ? items[i] : null, hasEntry ? counts[i] : 0);
+        }
     }
-}
+}   

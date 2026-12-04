@@ -5,7 +5,7 @@ public enum NodeType
 {
     Plate, Lever, TimedButton, StaticPower,
     Chute, Bridge,
-    NOT, AND, OR
+    NOT, AND, XOR
 }
 
 public abstract class CircuitNode : MonoBehaviour

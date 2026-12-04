@@ -9,7 +9,7 @@ public abstract class SinkNode : FixedNode
 
     public override bool Evaluate(bool[] values) => CanOpen && values.Length > 0 && Array.TrueForAll(values, v => v);
 
-    public void Apply(bool value)
+    public virtual void Apply(bool value)
     {
         if (Value == value) return;
         Value = value;

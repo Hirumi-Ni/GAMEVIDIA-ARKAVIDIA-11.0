@@ -1,20 +1,61 @@
-using DG.Tweening;
+using TMPro;
 using UnityEngine;
 
-public class TimedButton : MonoBehaviour, IInteractable
+public class MoveTimedButtonWorld : MonoBehaviour
 {
-    [SerializeField] SourceNode ui;
-    [SerializeField] float duration = 3f;
+    [Header("Circuit Reference")]
+    [SerializeField] MoveTimedButtonSource sourceNode;
 
-    Tween timer;
+    [Header("World UI & Visual")]
+    [SerializeField] TMP_Text movesText;
+    [SerializeField] SpriteRenderer buttonSpriteRenderer;
+    [SerializeField] Sprite activeSprite;
+    [SerializeField] Sprite inactiveSprite;
 
-    // Sisa waktu untuk ditampilkan di UI (detik)
-    public float Remaining => timer != null && timer.IsActive() ? duration * (1f - timer.ElapsedPercentage()) : 0f;
+    void OnEnable()
+    {
+        if (sourceNode != null)
+        {
+            sourceNode.OnButtonUpdated += HandleButtonUpdated;
+            HandleButtonUpdated(sourceNode);
+        }
+        else
+        {
+            RefreshText(0);
+        }
+    }
+
+    void OnDisable()
+    {
+        if (sourceNode != null) sourceNode.OnButtonUpdated -= HandleButtonUpdated;
+    }
 
     public void Interact()
     {
-        timer?.Kill();          // tekan lagi = mulai ulang dari awal
-        ui.SetSignal(true);
-        timer = DOVirtual.DelayedCall(duration, () => ui.SetSignal(false)).SetLink(gameObject);
+        Press();
+    }
+
+    private void Press()
+    {
+        if (sourceNode != null) sourceNode.PressButton();
+    }
+
+    void HandleButtonUpdated(MoveTimedButtonSource source)
+    {
+        if (source == null) return;
+
+        RefreshText(source.RemainingMoves);
+
+        if (buttonSpriteRenderer != null)
+        {
+            if (source.Signal && activeSprite != null) buttonSpriteRenderer.sprite = activeSprite;
+            else if (!source.Signal && inactiveSprite != null) buttonSpriteRenderer.sprite = inactiveSprite;
+        }
+    }
+
+    void RefreshText(int moves)
+    {
+        if (movesText == null) return;
+        movesText.text = moves > 0 ? $"{moves}" : "0";
     }
 }

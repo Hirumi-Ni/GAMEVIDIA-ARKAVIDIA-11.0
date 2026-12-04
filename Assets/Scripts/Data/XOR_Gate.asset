@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: beace9845efac044baee8c0d8e874be5, type: 3}
+  m_Name: XOR_Gate
+  m_EditorClassIdentifier: Assembly-CSharp::NodeItem
+  type: 8
+  icon: {fileID: 21300000, guid: 676e56f8d1ce1114ca80e1032f444bad, type: 3}
+  tooltip: Jika tak masuk logika
+  prefab: {fileID: 2568421643436240073, guid: 38fd2ca004cdcad4ebae74a8f085631e, type: 3}
