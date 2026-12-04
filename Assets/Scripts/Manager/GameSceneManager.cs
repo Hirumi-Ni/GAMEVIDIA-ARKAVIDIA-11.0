@@ -31,24 +31,8 @@ public class GameSceneManager : MonoBehaviour
         SceneManager.LoadScene(scene.ToString());
     }
 
-   
-    public void ChangeSceneByName(string sceneName)
-    {
-        SceneManager.LoadScene(sceneName);
-    }
-
-
     public void RestartScene()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    public void ExitGame()
-    {
-        #if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-        #else
-                Application.Quit();
-        #endif
-    }
+    }   
 }
