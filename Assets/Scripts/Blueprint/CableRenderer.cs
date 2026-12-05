@@ -28,21 +28,20 @@ public class CableRenderer : MonoBehaviour
     {
         int used = 0;
         foreach (var node in CircuitNode.All)
-        {
             foreach (var input in node.Inputs)
             {
                 if (input.Source == null) continue;
-                Color col = input.Source.Owner.LastOutput ? activeColor : inactiveColor;
-                Place(used++, input.Source.Rect.position, input.Rect.position, col);
+                bool on = input.Source.Owner.LastOutput;
+                Color col = on ? activeColor : inactiveColor;
+                Place(used++, input.Source.Rect.position, input.Rect.position, col, false, on);
             }
-        }
 
-        if (previewFrom != null) Place(used++, previewFrom.Rect.position, previewEnd, previewColor, true);
+        if (previewFrom != null) Place(used++, previewFrom.Rect.position, previewEnd, previewColor, true, true);
 
         for (int i = used; i < pool.Count; i++) pool[i].enabled = false;
     }
 
-    private void Place(int index, Vector2 a, Vector2 b, Color color, bool isPreview = false)
+    private void Place(int index, Vector2 a, Vector2 b, Color color, bool isPreview = false, bool pulse = false)
     {
         if (index >= pool.Count)
         {
@@ -55,5 +54,6 @@ public class CableRenderer : MonoBehaviour
         var cable = pool[index];
         cable.enabled = true;
         cable.SetPoints(a, b, color, cableThickness, isPreview);
+        cable.SetPulse(pulse);
     }
 }

@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
 
     public GameState State { get; private set; } = GameState.Normal;
     public bool IsPlaying => State == GameState.Normal;
+    private GameScene nextScene;
 
     private void Awake() => Instance = this;
     private void Start() => CircuitSolver.Refresh();
@@ -33,10 +34,15 @@ public class GameManager : MonoBehaviour
         }
         if (next == GameState.LevelComplete)
         {
-            Debug.Log("Start Transition to Next Level!");
+            Debug.Log("mulai transisi sini");
+            GameSceneManager.Instance.ChangeScene(nextScene);
         }
         StateChanged?.Invoke(next);
     }
 
-    public void CompleteLevel() => SetState(GameState.LevelComplete);
+    public void CompleteLevel(GameScene sceneEnum)
+    {
+        nextScene = sceneEnum;
+        SetState(GameState.LevelComplete);
+    }
 }

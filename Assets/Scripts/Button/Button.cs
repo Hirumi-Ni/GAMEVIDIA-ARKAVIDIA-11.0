@@ -1,24 +1,24 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class Button : MonoBehaviour
 {
-    public void ChangeSceneButton(string sceneName)
+    public void ChangeSceneButton(int sceneIndex)
     {
-        SceneManager.LoadScene(sceneName);
+        GameScene scene = (GameScene)sceneIndex;
+        GameSceneManager.Instance.ChangeScene(scene);
     }
 
     public void RestartButton()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        GameSceneManager.Instance.RestartScene();
     }
 
     public void ExitGame()
     {
-        #if UNITY_EDITOR
-                UnityEditor.EditorApplication.isPlaying = false;
-        #else
-                Application.Quit();
-        #endif
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
     }
 }

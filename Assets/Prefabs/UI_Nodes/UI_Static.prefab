@@ -170,6 +170,7 @@ MonoBehaviour:
   inputs: []
   output: {fileID: 568046470383087746}
   lamp: {fileID: 512245950426686127}
+  startActive: 1
 --- !u!1 &2931827918601913533
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,30 +1,66 @@
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private float moveDelay = 0.2f;   
+    [SerializeField] private float moveDelay = 0.2f;
     [SerializeField] private float tileSize = 1f;
-    [SerializeField] private LayerMask obstacleMask;  
+    [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private LayerMask interactMask;
+
+    [Header("Sprite Flip")]
+    [SerializeField] private SpriteRenderer playerSpriteRenderer;
+    [SerializeField] private Transform visualTransform;
+
+    [Header("Interact World Space Indicator")]
+    [SerializeField] private GameObject interactIndicatorRoot;
+    [SerializeField] private Image interactImage;
+    [SerializeField] private Vector3 indicatorOffset = new Vector3(0f, 0.85f, 0f);
 
     private Rigidbody2D rb;
     private Vector2Int wanted;
     private bool locked;
+    private bool lastInteractableState;
 
     public Vector2Int Facing { get; private set; } = Vector2Int.down;
 
-    private void Awake() => rb = GetComponent<Rigidbody2D>();
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+
+        if (playerSpriteRenderer == null && visualTransform != null)
+            playerSpriteRenderer = visualTransform.GetComponentInChildren<SpriteRenderer>();
+
+        if (playerSpriteRenderer == null)
+            playerSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (visualTransform == null && playerSpriteRenderer != null)
+            visualTransform = playerSpriteRenderer.transform;
+
+        SetInteractIndicatorVisible(false, true);
+    }
 
     private void Update()
     {
         var kb = Keyboard.current;
-        if (kb == null || !GameManager.Instance.IsPlaying) return;
+        if (kb == null || !GameManager.Instance.IsPlaying)
+        {
+            SetInteractIndicatorVisible(false);
+            return;
+        }
+
+        UpdateInteractIndicator();
 
         if (kb.eKey.wasPressedThisFrame) TryInteract();
-        if (!locked) wanted = ReadDirection(kb);
+
+        if (!locked)
+        {
+            wanted = ReadDirection(kb);
+            if (wanted.x != 0) SetFacingFlip(wanted.x);
+        }
     }
 
     private void FixedUpdate()
@@ -43,9 +79,32 @@ public class PlayerMovement : MonoBehaviour
         return Vector2Int.zero;
     }
 
+    public void SetFacingFlip(int horizontalDir)
+    {
+        if (horizontalDir == 0) return;
+
+        bool faceLeft = horizontalDir < 0;
+
+        if (playerSpriteRenderer != null)
+        {
+            playerSpriteRenderer.flipX = faceLeft;
+            return;
+        }
+
+        if (visualTransform != null)
+        {
+            float sign = faceLeft ? -1f : 1f;
+            Vector3 scale = visualTransform.localScale;
+            scale.x = Mathf.Abs(scale.x) * sign;
+            visualTransform.localScale = scale;
+        }
+    }
+
     private void TryMove(Vector2Int dir)
     {
         Facing = dir;
+        if (dir.x != 0) SetFacingFlip(dir.x);
+
         Vector2 target = rb.position + (Vector2)dir * tileSize;
 
         var hit = Physics2D.OverlapPoint(target, obstacleMask);
@@ -56,15 +115,50 @@ public class PlayerMovement : MonoBehaviour
         }
 
         rb.MovePosition(target);
+        MoveTimedButtonSource.NotifyPlayerMoved();
         locked = true;
         DOVirtual.DelayedCall(moveDelay, () => locked = false).SetLink(gameObject);
     }
 
-    private void TryInteract()
+    private IInteractable FindInteractable()
     {
         var hit = Physics2D.OverlapPoint(rb.position, interactMask);
-        if (hit == null) return;
-        hit.GetComponentInParent<IInteractable>()?.Interact();
+        if (hit == null) return null;
+        return hit.GetComponentInParent<IInteractable>();
+    }
+
+    private void UpdateInteractIndicator()
+    {
+        bool hasInteractable = FindInteractable() != null;
+        SetInteractIndicatorVisible(hasInteractable);
+
+        if (hasInteractable)
+        {
+            Transform targetTransform = interactIndicatorRoot != null
+                ? interactIndicatorRoot.transform
+                : (interactImage != null ? interactImage.transform : null);
+
+            if (targetTransform != null)
+                targetTransform.position = transform.position + indicatorOffset;
+        }
+    }
+
+    private void SetInteractIndicatorVisible(bool visible, bool force = false)
+    {
+        if (!force && lastInteractableState == visible) return;
+        lastInteractableState = visible;
+
+        if (interactIndicatorRoot != null)
+            interactIndicatorRoot.SetActive(visible);
+        else if (interactImage != null)
+            interactImage.gameObject.SetActive(visible);
+    }
+
+    private void TryInteract()
+    {
+        var interactable = FindInteractable();
+        if (interactable == null) return;
+        interactable.Interact();
     }
 
     private void OnDrawGizmos()

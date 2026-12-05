@@ -1,17 +1,28 @@
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class Hotbar : MonoBehaviour
+public class Hotbar : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    [SerializeField] RectTransform panel;
-    [SerializeField] float shownY = 80f;
-    [SerializeField] float hiddenY = -120f;
-    [SerializeField] HotbarSlot[] slots;
+    [Header("References")]
+    [SerializeField] private RectTransform panel;
+    [SerializeField] private HotbarSlot[] slots;
 
-    void Awake() => SetY(hiddenY);
+    [Header("Slide Positions (Anchored Y)")]
+    [SerializeField] private float hiddenY = -120f;
+    [SerializeField] private float shownY = 0f;
+    [SerializeField] private float slideDuration = 0.25f;
+
+    private Tween slideTween;
+
+    void Awake()
+    {
+        if (panel == null) panel = GetComponent<RectTransform>();
+        SetY(hiddenY);
+    }
 
     void OnEnable()
     {
-        GameManager.StateChanged += OnStateChanged;
         LevelHotbarSetup.OnHotbarLoaded += Load;
 
         if (LevelHotbarSetup.LastLoaded.HasValue)
@@ -23,16 +34,35 @@ public class Hotbar : MonoBehaviour
 
     void OnDisable()
     {
-        GameManager.StateChanged -= OnStateChanged;
         LevelHotbarSetup.OnHotbarLoaded -= Load;
+        slideTween?.Kill();
     }
 
-    void OnStateChanged(GameState state)
+    public void OnPointerEnter(PointerEventData eventData) => Show();
+
+    public void OnPointerExit(PointerEventData eventData) => Hide();
+
+    public void Show() => SlideToY(shownY);
+
+    public void Hide() => SlideToY(hiddenY);
+
+    private void SlideToY(float targetY)
     {
-        SetY(state == GameState.Blueprint ? shownY : hiddenY);
+        if (panel == null) return;
+
+        slideTween?.Kill();
+        slideTween = panel
+            .DOAnchorPosY(targetY, slideDuration)
+            .SetEase(Ease.OutCubic)
+            .SetUpdate(false)
+            .SetLink(gameObject);
     }
 
-    void SetY(float y) => panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, y);
+    private void SetY(float y)
+    {
+        if (panel == null) return;
+        panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, y);
+    }
 
     public void Load(NodeItem[] items, int[] counts)
     {
@@ -43,4 +73,4 @@ public class Hotbar : MonoBehaviour
             slots[i].Set(hasEntry ? items[i] : null, hasEntry ? counts[i] : 0);
         }
     }
-}   
+}

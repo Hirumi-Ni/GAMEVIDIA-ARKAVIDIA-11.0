@@ -3,22 +3,47 @@
 public class PressurePlate : MonoBehaviour
 {
     [SerializeField] private SourceNode sourceNode;
+
+    [Header("Sprites")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite activeSprite;
+    [SerializeField] private Sprite inactiveSprite;
+
     private int occupants;
 
-    void OnTriggerEnter2D(Collider2D c)
+    private void Awake()
+    {
+        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        RefreshSprite();
+    }
+
+    private void OnEnable() => RefreshSprite();
+
+    private void OnTriggerEnter2D(Collider2D c)
     {
         if (!IsOccupant(c)) return;
         Debug.Log($"Plate Occupied by {c}");
         occupants++;
-        sourceNode.SetSignal(occupants > 0);
+        bool active = occupants > 0;
+        if (sourceNode != null) sourceNode.SetSignal(active);
+        RefreshSprite();
     }
 
-    void OnTriggerExit2D(Collider2D c)
+    private void OnTriggerExit2D(Collider2D c)
     {
         if (!IsOccupant(c)) return;
         Debug.Log($"{c} left the Plate");
-        occupants--;
-        sourceNode.SetSignal(occupants > 0);
+        occupants = Mathf.Max(0, occupants - 1);
+        bool active = occupants > 0;
+        if (sourceNode != null) sourceNode.SetSignal(active);
+        RefreshSprite();
+    }
+
+    private void RefreshSprite()
+    {
+        if (spriteRenderer == null) return;
+        bool isActive = occupants > 0 || (sourceNode != null && sourceNode.Signal);
+        spriteRenderer.sprite = isActive ? activeSprite : inactiveSprite;
     }
 
     private bool IsOccupant(Collider2D c) => c.CompareTag("Player") || c.CompareTag("Box");

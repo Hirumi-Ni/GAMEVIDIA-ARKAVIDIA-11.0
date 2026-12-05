@@ -9,6 +9,11 @@ public class HudScript : MonoBehaviour
         
     }
 
+    public void BackButton()
+    {
+        GameSceneManager.Instance.ChangeScene(GameScene.LevelSelect);
+    }
+
     public void OpenPauseMenu()
     {
         Time.timeScale = 0f;
@@ -23,7 +28,7 @@ public class HudScript : MonoBehaviour
 
     public void Resume()
     {
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
         pauseMenu?.SetActive(false);
     }
 }

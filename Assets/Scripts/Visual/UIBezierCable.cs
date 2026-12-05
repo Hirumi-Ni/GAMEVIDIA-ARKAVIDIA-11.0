@@ -10,6 +10,21 @@ public class UIBezierCable : MaskableGraphic
     private Vector2 startLocal;
     private Vector2 endLocal;
     private bool isPreview;
+    private Material runtimeMat;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        runtimeMat = new Material(material);  
+        material = runtimeMat;
+    }
+
+    public void SetPulse(bool on)
+    {
+        if (runtimeMat != null) runtimeMat.SetFloat("_Active", on ? 1f : 0f);
+    }
+
+    public void SetActive(bool on) => material.SetFloat("_Active", on ? 1f : 0f);
 
     public void SetPoints(Vector3 worldA, Vector3 worldB, Color col, float width, bool preview = false)
     {

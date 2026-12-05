@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-public class MoveTimedButtonWorld : MonoBehaviour
+public class MoveTimedButtonWorld : MonoBehaviour, IInteractable
 {
     [Header("Circuit Reference")]
     [SerializeField] MoveTimedButtonSource sourceNode;

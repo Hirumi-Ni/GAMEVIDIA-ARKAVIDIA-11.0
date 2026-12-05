@@ -6,14 +6,30 @@ public class MoveTimedButtonSource : SourceNode
     public static event Action OnPlayerMoved;
 
     [Header("Move Timer Settings")]
-    [SerializeField] int maxMoves = 4; 
+    [SerializeField] private int maxMoves = 4;
 
-    int remainingMoves;
+    private int remainingMoves;
 
     public int RemainingMoves => remainingMoves;
     public int MaxMoves => maxMoves;
 
     public event Action<MoveTimedButtonSource> OnButtonUpdated;
+
+    protected override void Start()
+    {
+        if (StartActive)
+        {
+            remainingMoves = Mathf.Max(0, maxMoves);
+            SetSignal(remainingMoves > 0);
+        }
+        else
+        {
+            remainingMoves = 0;
+            base.Start();
+        }
+
+        OnButtonUpdated?.Invoke(this);
+    }
 
     void OnEnable()
     {
@@ -32,6 +48,7 @@ public class MoveTimedButtonSource : SourceNode
         SetSignal(remainingMoves > 0);
         OnButtonUpdated?.Invoke(this);
     }
+
     void HandlePlayerMoved()
     {
         if (!Signal || remainingMoves <= 0) return;
