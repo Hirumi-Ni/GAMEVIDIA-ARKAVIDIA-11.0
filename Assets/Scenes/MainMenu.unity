@@ -1332,6 +1332,236 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1945409696
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 960.525
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 539.90247
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5931312479808790791, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: STEP._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 4a41fc286a8ba9e4d8cc773e1d5f4875, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: LEVEL._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 402d00cfc1b318947b182514d3df689d, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: MAIN_MENU._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: cc12af1d64d666c4aa9a7232c230e59b, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: SWITCH_UP._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 10471e1f16f38e44cac1ca51c0ca0329, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BOX_PUSHED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: e510e55d025094b4992376bf538965d5, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: SWITCH_DOWN._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 61ed14fd8ac996a46867f4c3fbb4af4b, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BUTTON_HOVER._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: ec5e58e0139ee3b48a4c24f693b52013, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: NODE_DRAGGED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: d395b4b20038cd7468b5ca5cae4e099a, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BUTTON_PRESSED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 6498272a262f87c4c8314754c5af2d74, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: LEVEL_FINISHED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: ada33509414695e489710e90e5ff43f2, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: CABLE_CONNECTED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 0c56a7d37aa105a4aa8a14badc991710, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BRIDGE_ACTIVATED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: aa7ccdf54d8d3d145bfb56916d25601e, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TRAPDOOR_CLOSING._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: bf6f5fb1753903345af77cafb7c5e168, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TRAPDOOR_OPENING._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 76cdd93b543e2a647b8a4380e097a2b3, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: PRESSURE_PLATE_UP._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 29b1d0dd0d413ca46a128eedd883de75, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BRIDGE_DEACTIVATED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 433a2fc311abb0343b50fdafdb8163ef, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: CABLE_DISCONNECTED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: fbb16d070c213c049a3b2c96599a6040, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: PRESSURE_PLATE_DOWN._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 0b09b311d4036664ba75dfa8ec0b72e7, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TIMED_BUTTON_PRESSED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 45c631fd4aadc7b47add31558b587f13, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BLUEPRINT_MODE_TOGGLE._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 6a9e6a87f92d1ab4790f5ac02119dbe4, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TIMED_BUTTON_FINISHED._entity
+      value: 
+      objectReference: {fileID: 11400000, guid: 14cbc454c5c6c3c4caab6c2a604a5222, type: 2}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: STEP.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: LEVEL.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: MAIN_MENU.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: SWITCH_UP.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BOX_PUSHED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: SWITCH_DOWN.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BUTTON_HOVER.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: NODE_DRAGGED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BUTTON_PRESSED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: LEVEL_FINISHED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: CABLE_CONNECTED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BRIDGE_ACTIVATED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TRAPDOOR_CLOSING.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TRAPDOOR_OPENING.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: PRESSURE_PLATE_UP.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BRIDGE_DEACTIVATED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: CABLE_DISCONNECTED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: PRESSURE_PLATE_DOWN.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TIMED_BUTTON_PRESSED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: BLUEPRINT_MODE_TOGGLE.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 7170800757062891214, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: TIMED_BUTTON_FINISHED.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1945409697}
+    - target: {fileID: 9209811405595428144, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+--- !u!1 &1945409697 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9209811405595428144, guid: cceca09061aad0345b26d6c6b1ec0ed4, type: 3}
+  m_PrefabInstance: {fileID: 1945409696}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1340,3 +1570,4 @@ SceneRoots:
   - {fileID: 1337736081}
   - {fileID: 1659892748}
   - {fileID: 1168068810}
+  - {fileID: 1945409696}

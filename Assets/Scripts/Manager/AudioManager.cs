@@ -5,38 +5,36 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
     #region [Sounds]
-    [Header("Music/BGM")]
-    public SoundID BGM;
+    [Header("BGM")]
+    public SoundID LEVEL;
+    public SoundID MAIN_MENU;
 
-    [Header("SFX_Gameplay")]
-    public SoundID SFX_Burn;
-    public SoundID SFX_Card1;
-    public SoundID SFX_Card2;
-    public SoundID SFX_Card3;
-    public SoundID SFX_CorrectPair;
-    public SoundID SFX_FireExtinguished;
-    public SoundID SFX_FireExtinguished2;
-    public SoundID SFX_Fuse;
-    public SoundID SFX_GlassBreaking;
-    public SoundID SFX_ScoreCounting;
+    [Header("SFX_BLUEPRINT")]
+    public SoundID BLUEPRINT_MODE_TOGGLE;
+    public SoundID CABLE_CONNECTED;
+    public SoundID CABLE_DISCONNECTED;
+    public SoundID NODE_DRAGGED;
+    
 
-
-    [Header("SFX_Item")]
-    public SoundID SFX_Elixir;
-    public SoundID SFX_Garlic;
-    public SoundID SFX_Hourglass;
-    public SoundID SFX_Shine;
-
-    [Header("SFX_Shop")]
-    public SoundID SFX_BookFlip;
-    public SoundID SFX_Stamp;
-    public SoundID SFX_WaterPouring;
+    [Header("SFX_INGAME")]
+    public SoundID BOX_PUSHED;
+    public SoundID BRIDGE_ACTIVATED;
+    public SoundID BRIDGE_DEACTIVATED;
+    public SoundID LEVEL_FINISHED;
+    public SoundID PRESSURE_PLATE_DOWN;
+    public SoundID PRESSURE_PLATE_UP;
+    public SoundID STEP;
+    public SoundID SWITCH_DOWN;
+    public SoundID SWITCH_UP;
+    public SoundID TIMED_BUTTON_FINISHED;
+    public SoundID TIMED_BUTTON_PRESSED;
+    public SoundID TRAPDOOR_CLOSING;
+    public SoundID TRAPDOOR_OPENING;
 
     [Header("SFX_UI")]
-    public SoundID SFX_ButtonClick;
-    public SoundID SFX_Hover1;
-    public SoundID SFX_Hover2;
-    public SoundID SFX_Hover3;
+    public SoundID BUTTON_HOVER;
+    public SoundID BUTTON_PRESSED;
+    
 
     #endregion
 
@@ -54,7 +52,7 @@ public class AudioManager : MonoBehaviour
 
     private void Start()
     {
-        PlayAudio(BGM);
+        PlayAudio(MAIN_MENU);
     }
 
     public void PlayAudio(SoundID sound) => BroAudio.Play(sound);
