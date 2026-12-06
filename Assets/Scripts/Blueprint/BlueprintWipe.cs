@@ -33,7 +33,7 @@ public class BlueprintWipe : MonoBehaviour
         {
             group.interactable = true;
             group.blocksRaycasts = true;
-            Play(1f, Ease.OutQuad);            // buka: cepat di awal, melambat
+            Play(1.05f, Ease.OutQuad);            // buka: cepat di awal, melambat
             CableRenderer.RedrawAll();
             AudioManager.Instance.PlayAudio(AudioManager.Instance.BLUEPRINT_MODE_TOGGLE);
         }
