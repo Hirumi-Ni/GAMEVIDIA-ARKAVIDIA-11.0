@@ -45,7 +45,7 @@ Material:
     - _EdgeStrength: 4
     - _EdgeWidth: 0.06
     - _Opacity: 0.98
-    - _Progress: 1
+    - _Progress: -0.16
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
