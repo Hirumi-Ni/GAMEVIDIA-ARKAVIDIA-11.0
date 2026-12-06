@@ -43,6 +43,7 @@ public class ExitChuteWorld : MonoBehaviour
     {
         if (spriteRenderer == null) return;
         spriteRenderer.sprite = IsOpen ? activeSprite : inactiveSprite;
+        AudioManager.Instance.PlayAudio(IsOpen ? AudioManager.Instance.TRAPDOOR_OPENING : AudioManager.Instance.TRAPDOOR_CLOSING);
     }
 
     private void OnTriggerEnter2D(Collider2D c)

@@ -44,91 +44,87 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 580e40929e6daf8499cdd3ec0bed8ec5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  BGM:
-    _entity: {fileID: 0}
+  LEVEL:
+    _entity: {fileID: 11400000, guid: 402d00cfc1b318947b182514d3df689d, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Burn:
-    _entity: {fileID: 0}
+  MAIN_MENU:
+    _entity: {fileID: 11400000, guid: cc12af1d64d666c4aa9a7232c230e59b, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Card1:
-    _entity: {fileID: 0}
+  BLUEPRINT_MODE_TOGGLE:
+    _entity: {fileID: 11400000, guid: 6a9e6a87f92d1ab4790f5ac02119dbe4, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Card2:
-    _entity: {fileID: 0}
+  CABLE_CONNECTED:
+    _entity: {fileID: 11400000, guid: 0c56a7d37aa105a4aa8a14badc991710, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Card3:
-    _entity: {fileID: 0}
+  CABLE_DISCONNECTED:
+    _entity: {fileID: 11400000, guid: fbb16d070c213c049a3b2c96599a6040, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_CorrectPair:
-    _entity: {fileID: 0}
+  NODE_DRAGGED:
+    _entity: {fileID: 11400000, guid: d395b4b20038cd7468b5ca5cae4e099a, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_FireExtinguished:
-    _entity: {fileID: 0}
+  BOX_PUSHED:
+    _entity: {fileID: 11400000, guid: e510e55d025094b4992376bf538965d5, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_FireExtinguished2:
-    _entity: {fileID: 0}
+  BRIDGE_ACTIVATED:
+    _entity: {fileID: 11400000, guid: aa7ccdf54d8d3d145bfb56916d25601e, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Fuse:
-    _entity: {fileID: 0}
+  BRIDGE_DEACTIVATED:
+    _entity: {fileID: 11400000, guid: 433a2fc311abb0343b50fdafdb8163ef, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_GlassBreaking:
-    _entity: {fileID: 0}
+  LEVEL_FINISHED:
+    _entity: {fileID: 11400000, guid: ada33509414695e489710e90e5ff43f2, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_ScoreCounting:
-    _entity: {fileID: 0}
+  PRESSURE_PLATE_DOWN:
+    _entity: {fileID: 11400000, guid: 0b09b311d4036664ba75dfa8ec0b72e7, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Elixir:
-    _entity: {fileID: 0}
+  PRESSURE_PLATE_UP:
+    _entity: {fileID: 11400000, guid: 29b1d0dd0d413ca46a128eedd883de75, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Garlic:
-    _entity: {fileID: 0}
+  STEP:
+    _entity: {fileID: 11400000, guid: 4a41fc286a8ba9e4d8cc773e1d5f4875, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Hourglass:
-    _entity: {fileID: 0}
+  SWITCH_DOWN:
+    _entity: {fileID: 11400000, guid: 61ed14fd8ac996a46867f4c3fbb4af4b, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Shine:
-    _entity: {fileID: 0}
+  SWITCH_UP:
+    _entity: {fileID: 11400000, guid: 10471e1f16f38e44cac1ca51c0ca0329, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_BookFlip:
-    _entity: {fileID: 0}
+  TIMED_BUTTON_FINISHED:
+    _entity: {fileID: 11400000, guid: 14cbc454c5c6c3c4caab6c2a604a5222, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Stamp:
-    _entity: {fileID: 0}
+  TIMED_BUTTON_PRESSED:
+    _entity: {fileID: 11400000, guid: 45c631fd4aadc7b47add31558b587f13, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_WaterPouring:
-    _entity: {fileID: 0}
+  TRAPDOOR_CLOSING:
+    _entity: {fileID: 11400000, guid: bf6f5fb1753903345af77cafb7c5e168, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_ButtonClick:
-    _entity: {fileID: 0}
+  TRAPDOOR_OPENING:
+    _entity: {fileID: 11400000, guid: 76cdd93b543e2a647b8a4380e097a2b3, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Hover1:
-    _entity: {fileID: 0}
+  BUTTON_HOVER:
+    _entity: {fileID: 11400000, guid: ec5e58e0139ee3b48a4c24f693b52013, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Hover2:
-    _entity: {fileID: 0}
-    ID: 0
-    <DebugObject>k__BackingField: {fileID: 9209811405595428144}
-  SFX_Hover3:
-    _entity: {fileID: 0}
+  BUTTON_PRESSED:
+    _entity: {fileID: 11400000, guid: 6498272a262f87c4c8314754c5af2d74, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 9209811405595428144}

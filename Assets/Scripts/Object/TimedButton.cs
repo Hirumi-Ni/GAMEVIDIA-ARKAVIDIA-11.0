@@ -1,18 +1,32 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
 public class MoveTimedButtonWorld : MonoBehaviour, IInteractable
 {
     [Header("Circuit Reference")]
-    [SerializeField] MoveTimedButtonSource sourceNode;
+    [SerializeField] private MoveTimedButtonSource sourceNode;
 
     [Header("World UI & Visual")]
-    [SerializeField] TMP_Text movesText;
-    [SerializeField] SpriteRenderer buttonSpriteRenderer;
-    [SerializeField] Sprite activeSprite;
-    [SerializeField] Sprite inactiveSprite;
+    [SerializeField] private TMP_Text movesText;
+    [SerializeField] private SpriteRenderer buttonSpriteRenderer;
+    [SerializeField] private Sprite activeSprite;
+    [SerializeField] private Sprite inactiveSprite;
 
-    void OnEnable()
+    [Header("Punch Tween")]
+    [SerializeField] private Vector3 punchScale = new Vector3(0.2f, -0.2f, 0f);
+    [SerializeField] private float punchDuration = 0.16f;
+
+    private Vector3 baseSpriteScale;
+    private Tween punchTween;
+
+    private void Awake()
+    {
+        if (buttonSpriteRenderer == null) buttonSpriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (buttonSpriteRenderer != null) baseSpriteScale = buttonSpriteRenderer.transform.localScale;
+    }
+
+    private void OnEnable()
     {
         if (sourceNode != null)
         {
@@ -25,22 +39,42 @@ public class MoveTimedButtonWorld : MonoBehaviour, IInteractable
         }
     }
 
-    void OnDisable()
+    private void OnDisable()
     {
         if (sourceNode != null) sourceNode.OnButtonUpdated -= HandleButtonUpdated;
+        punchTween?.Kill();
     }
 
     public void Interact()
     {
         Press();
+        PlayVisualPunch();
     }
 
     private void Press()
     {
         if (sourceNode != null) sourceNode.PressButton();
+        AudioManager.Instance.PlayAudio(AudioManager.Instance.TIMED_BUTTON_PRESSED);
     }
 
-    void HandleButtonUpdated(MoveTimedButtonSource source)
+    private void PlayVisualPunch()
+    {
+        if (buttonSpriteRenderer == null) return;
+
+        Transform visual = buttonSpriteRenderer.transform;
+        punchTween?.Kill();
+        visual.localScale = baseSpriteScale;
+
+        punchTween = visual
+            .DOPunchScale(punchScale, punchDuration, vibrato: 6, elasticity: 0.6f)
+            .SetLink(visual.gameObject)
+            .OnComplete(() =>
+            {
+                if (visual != null) visual.localScale = baseSpriteScale;
+            });
+    }
+
+    private void HandleButtonUpdated(MoveTimedButtonSource source)
     {
         if (source == null) return;
 
@@ -53,9 +87,10 @@ public class MoveTimedButtonWorld : MonoBehaviour, IInteractable
         }
     }
 
-    void RefreshText(int moves)
+    private void RefreshText(int moves)
     {
         if (movesText == null) return;
         movesText.text = moves > 0 ? $"{moves}" : "0";
+        if (moves == 0) AudioManager.Instance.PlayAudio(AudioManager.Instance.TIMED_BUTTON_FINISHED);
     }
 }

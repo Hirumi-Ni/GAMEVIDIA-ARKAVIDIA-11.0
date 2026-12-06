@@ -44,6 +44,7 @@ public class PressurePlate : MonoBehaviour
         if (spriteRenderer == null) return;
         bool isActive = occupants > 0 || (sourceNode != null && sourceNode.Signal);
         spriteRenderer.sprite = isActive ? activeSprite : inactiveSprite;
+        AudioManager.Instance.PlayAudio(isActive ? AudioManager.Instance.PRESSURE_PLATE_DOWN : AudioManager.Instance.PRESSURE_PLATE_UP);
     }
 
     private bool IsOccupant(Collider2D c) => c.CompareTag("Player") || c.CompareTag("Box");

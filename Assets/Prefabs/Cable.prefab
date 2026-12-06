@@ -57,7 +57,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b249b94e7d46c3b4ba0eb8e93a927fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIBezierCable
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: d424ca32b81d66744b68909d1721190e, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

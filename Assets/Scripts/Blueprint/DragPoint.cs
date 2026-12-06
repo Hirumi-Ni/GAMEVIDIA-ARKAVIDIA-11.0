@@ -10,7 +10,12 @@ public class DragPoint : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDra
     {
         CircuitSolver.DisconnectOutput(from); 
         CableRenderer.BeginPreview(from);
+        AudioManager.Instance.PlayAudio(AudioManager.Instance.NODE_DRAGGED);
     }
     public void OnDrag(PointerEventData e) => CableRenderer.MovePreview(e.position);
-    public void OnEndDrag(PointerEventData e) => CableRenderer.EndPreview();
+    public void OnEndDrag(PointerEventData e)
+    {
+        CableRenderer.EndPreview();
+        AudioManager.Instance.PlayAudio(AudioManager.Instance.CABLE_DISCONNECTED);
+    }
 }

@@ -20,9 +20,9 @@ public class Port : MonoBehaviour, IDropHandler, IPointerClickHandler
 
         Source = drag.From;
         CircuitSolver.Refresh();
+        AudioManager.Instance.PlayAudio(AudioManager.Instance.CABLE_CONNECTED);
     }
 
-    // Klik kanan pada input untuk memutus kabel
     public void OnPointerClick(PointerEventData e)
     {
         if (!isInput || e.button != PointerEventData.InputButton.Right) return;

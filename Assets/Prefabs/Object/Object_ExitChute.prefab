@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1721175468208624013}
   - component: {fileID: 7940271623442244906}
   - component: {fileID: 6827444020471446282}
+  - component: {fileID: 7180144950437147512}
   m_Layer: 0
   m_Name: Object_ExitChute
   m_TagString: Box
@@ -185,3 +186,29 @@ MonoBehaviour:
   spriteRenderer: {fileID: 7102982311601844557}
   activeSprite: {fileID: 1867572840401564815, guid: 706f1158cebac6343b609dc4697f5c0f, type: 3}
   inactiveSprite: {fileID: 6434368681491855809, guid: 2f36bb9bf468efe4088686a602bb0fd3, type: 3}
+--- !u!114 &7180144950437147512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1528209420451004504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aaebbb0c336bed44bcbf1acd2eefd33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldObjectEntranceAnimator
+  visualTransform: {fileID: 2794806438072554115}
+  spriteRenderers:
+  - {fileID: 7102982311601844557}
+  tmpTexts: []
+  dropDistance: 2
+  animDuration: 2
+  staggerDelay: 0.025
+  gridOriginX: 150
+  gridOriginY: 0
+  cellStep: 1
+  moveEase: 9
+  fadeEase: 6
+  orderMode: 1
+  playOnStart: 1

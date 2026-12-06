@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4236936373775493179}
   - component: {fileID: 7093735067838163943}
   - component: {fileID: 2293001849802572537}
+  - component: {fileID: 1741260356774010724}
   m_Layer: 8
   m_Name: Object_Plate
   m_TagString: Untagged
@@ -185,6 +186,32 @@ MonoBehaviour:
   spriteRenderer: {fileID: 600034017320791594}
   activeSprite: {fileID: 21300000, guid: 1e8f3ca965521154392dabceb6d2cd6f, type: 3}
   inactiveSprite: {fileID: 21300000, guid: 05741a507f60ad64cbb90ed5a45da9ca, type: 3}
+--- !u!114 &1741260356774010724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3727331205930018539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0aaebbb0c336bed44bcbf1acd2eefd33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldObjectEntranceAnimator
+  visualTransform: {fileID: 7233929094305472080}
+  spriteRenderers:
+  - {fileID: 600034017320791594}
+  tmpTexts: []
+  dropDistance: 2
+  animDuration: 1.2
+  staggerDelay: 0.025
+  gridOriginX: 0
+  gridOriginY: 0
+  cellStep: 1
+  moveEase: 9
+  fadeEase: 6
+  orderMode: 1
+  playOnStart: 1
 --- !u!1 &7230559985522106880
 GameObject:
   m_ObjectHideFlags: 0

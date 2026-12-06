@@ -1,10 +1,13 @@
+
 using UnityEngine;
 using Ami.BroAudio;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
+
     #region [Sounds]
+
     [Header("BGM")]
     public SoundID LEVEL;
     public SoundID MAIN_MENU;
@@ -14,7 +17,6 @@ public class AudioManager : MonoBehaviour
     public SoundID CABLE_CONNECTED;
     public SoundID CABLE_DISCONNECTED;
     public SoundID NODE_DRAGGED;
-    
 
     [Header("SFX_INGAME")]
     public SoundID BOX_PUSHED;
@@ -34,9 +36,11 @@ public class AudioManager : MonoBehaviour
     [Header("SFX_UI")]
     public SoundID BUTTON_HOVER;
     public SoundID BUTTON_PRESSED;
-    
 
     #endregion
+
+    private SoundID currentBGM;
+    private bool hasCurrentBGM = false;
 
     private void Awake()
     {
@@ -50,11 +54,36 @@ public class AudioManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    private void Start()
+    private void Start() => UpdateBGM();
+    public void PlayAudio(SoundID sound) => BroAudio.Play(sound);
+    public void StopAudio(SoundID sound)
     {
-        PlayAudio(MAIN_MENU);
+        BroAudio.Stop(sound);
+
+        if (hasCurrentBGM && currentBGM.Equals(sound))
+        {
+            hasCurrentBGM = false;
+        }
     }
 
-    public void PlayAudio(SoundID sound) => BroAudio.Play(sound);
-    public void StopAudio(SoundID sound) => BroAudio.Stop(sound);
+    public void UpdateBGM()
+    {
+        if (GameSceneManager.Instance == null) return;
+
+        int sceneIndex = GameSceneManager.Instance.CurrentSceneIndex;
+
+        SoundID targetBGM = (sceneIndex == 0 || sceneIndex == 1) ? MAIN_MENU : LEVEL;
+
+        if (hasCurrentBGM && currentBGM.Equals(targetBGM)) return;
+
+        if (hasCurrentBGM)
+        {
+            BroAudio.Stop(currentBGM);
+        }
+
+        currentBGM = targetBGM;
+        hasCurrentBGM = true;
+
+        BroAudio.Play(currentBGM);
+    }
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 2aeb306da8b0f3d4fb1d824e5efe7f34, type: 3}
-    Volume: 1
+    Volume: 2
     Delay: 0
     StartPosition: 0
     EndPosition: 0.648
@@ -32,8 +32,8 @@ MonoBehaviour:
   <TransitionTime>k__BackingField: 0
   <SpatialSetting>k__BackingField: {fileID: 0}
   <Priority>k__BackingField: 128
-  <Pitch>k__BackingField: 1.14785
-  <PitchRandomRange>k__BackingField: 1.3627
+  <Pitch>k__BackingField: 1
+  <PitchRandomRange>k__BackingField: 0.40000004
   <VolumeRandomRange>k__BackingField: 0
   <RandomFlags>k__BackingField: 1
   <Flags>k__BackingField: 0
