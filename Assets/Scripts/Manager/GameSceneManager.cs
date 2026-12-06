@@ -16,7 +16,8 @@ public enum GameScene
     Level7 = 8,
     Level8 = 9,
     Level9 = 10,
-    Level10 = 11
+    Level10 = 11,
+    Cutscene = 12
 }
 
 public class GameSceneManager : MonoBehaviour
