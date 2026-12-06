@@ -335,7 +335,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 5.322}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -296, y: -47}
+  m_AnchoredPosition: {x: -295.99994, y: -47}
   m_SizeDelta: {x: 1131.84, y: 118.15}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &148837820
@@ -1298,15 +1298,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Tools.MMParallaxUI
   Mode: 0
-  AmplitudeMultiplier: 4
-  SpeedMultiplier: 1
+  AmplitudeMultiplier: 1
+  SpeedMultiplier: 1.5
   ParallaxLayers:
   - Rect: {fileID: 968792172}
-    Speed: 2
-    Amplitude: 4
+    Speed: 0.4
+    Amplitude: 1
     StartPosition: {x: 0, y: 0}
-    Active: 0
-    ForceZPosition: 0
+    Active: 1
+    ForceZPosition: 1
+    ForcedZPosition: 0
+  - Rect: {fileID: 232790076}
+    Speed: 0.4
+    Amplitude: 1
+    StartPosition: {x: 0, y: 0}
+    Active: 1
+    ForceZPosition: 1
+    ForcedZPosition: 0
+  - Rect: {fileID: 206903163}
+    Speed: 0.4
+    Amplitude: 1
+    StartPosition: {x: 0, y: 0}
+    Active: 1
+    ForceZPosition: 1
     ForcedZPosition: 0
 --- !u!4 &1463299994
 Transform:
@@ -1584,7 +1598,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1940425971
 RectTransform:
   m_ObjectHideFlags: 0
