@@ -38,10 +38,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _FadeEnd: 0.88
-    - _FadeStart: 0.32
+    - _FadeStart: 0.64
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _BottomColor: {r: 0.037424356, g: 0.113605164, b: 0.2735849, a: 1}
+    - _BottomColor: {r: 0.03137255, g: 0.14901961, b: 0.30588236, a: 1}
     - _TopColor: {r: 0, g: 0, b: 0, a: 1}
     - _VertexColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
