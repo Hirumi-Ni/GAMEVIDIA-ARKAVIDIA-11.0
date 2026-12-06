@@ -39,14 +39,15 @@ Material:
     m_Ints: []
     m_Floats:
     - _Active: 1
-    - _Frequency: 6
+    - _Frequency: 2
     - _Intensity: 1.2
     - _QueueControl: 0
     - _QueueOffset: 0
     - _Sharpness: 4
-    - _Speed: 1.5
+    - _Speed: 3
     m_Colors:
-    - _OnColor: {r: 0.21960655, g: 0.8111468, b: 0.99056596, a: 1}
+    - _CableColor: {r: 1, g: 1, b: 1, a: 1}
+    - _OnColor: {r: 0.109803915, g: 0.62256736, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6090195495929513539

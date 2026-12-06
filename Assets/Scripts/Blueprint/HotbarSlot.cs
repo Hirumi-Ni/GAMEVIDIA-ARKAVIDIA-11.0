@@ -7,13 +7,12 @@ public class HotbarSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 {
     [SerializeField] Image iconImage;
     [SerializeField] TMP_Text countText;
-    [SerializeField] RectTransform canvasLayer; 
+    [SerializeField] RectTransform canvasLayer;
     [SerializeField] CanvasGroup slotCanvasGroup;
 
     NodeItem item;
     int count;
     CircuitNode dragging;
-    RectTransform draggingRect;
     Canvas parentCanvas;
 
     public bool IsDragging => dragging != null;
@@ -62,35 +61,42 @@ public class HotbarSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
 
     public void OnBeginDrag(PointerEventData e)
     {
-        if (item == null || count <= 0 || item.prefab == null) return;
+        if (item == null || count <= 0 || item.prefab == null || canvasLayer == null) return;
 
-        Transform targetParent = canvasLayer != null ? (Transform)canvasLayer : transform.parent;
-        dragging = Instantiate(item.prefab, targetParent, false);
+        Camera cam = GetEventCamera();
+
+        dragging = Instantiate(item.prefab, canvasLayer, false);
         dragging.gameObject.name = $"{item.name}_Instance";
         dragging.gameObject.SetActive(true);
 
-        draggingRect = dragging.GetComponent<RectTransform>();
-        if (draggingRect != null)
+        var rect = dragging.GetComponent<RectTransform>();
+        if (rect != null)
         {
-            draggingRect.localScale = Vector3.one;
-            draggingRect.localRotation = Quaternion.identity;
+            rect.localScale = Vector3.one;
+            rect.localRotation = Quaternion.identity;
         }
 
-        MoveToPointer(e);
+        // Taruh node tepat di kursor, lalu hitung offset dari posisi itu (offset ≈ 0)
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(canvasLayer, e.position, cam, out Vector3 world))
+            dragging.transform.position = world;
+
+        dragging.BeginMove(e.position, cam);
+
         count--;
         RefreshVisual();
     }
 
     public void OnDrag(PointerEventData e)
     {
-        if (dragging == null) return;
-        MoveToPointer(e);
+        if (dragging != null)
+            dragging.MoveTo(e.position, GetEventCamera());
     }
 
     public void OnEndDrag(PointerEventData e)
     {
         if (dragging == null) return;
 
+        // Dilepas di area hotbar: node dikembalikan ke slot
         if (IsPointerOverHotbar(e))
         {
             DisconnectNode(dragging);
@@ -100,26 +106,7 @@ public class HotbarSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         }
 
         dragging = null;
-        draggingRect = null;
         CircuitSolver.Refresh();
-    }
-
-    void MoveToPointer(PointerEventData e)
-    {
-        if (dragging == null) return;
-
-        Camera cam = GetEventCamera();
-
-        if (draggingRect != null && canvasLayer != null)
-        {
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasLayer, e.position, cam, out Vector2 localPoint))
-            {
-                draggingRect.anchoredPosition = localPoint;
-                return;
-            }
-        }
-
-        dragging.transform.position = e.position;
     }
 
     bool IsPointerOverHotbar(PointerEventData e)
@@ -127,7 +114,7 @@ public class HotbarSlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDr
         Hotbar hotbar = GetComponentInParent<Hotbar>();
         if (hotbar == null) return false;
 
-        RectTransform hotbarRect = hotbar.GetComponent<RectTransform>();
+        var hotbarRect = hotbar.GetComponent<RectTransform>();
         if (hotbarRect == null) return false;
 
         return RectTransformUtility.RectangleContainsScreenPoint(hotbarRect, e.position, GetEventCamera());

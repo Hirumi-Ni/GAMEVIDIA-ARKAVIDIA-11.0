@@ -126,7 +126,7 @@ MonoBehaviour:
   cableLayer: {fileID: 5058339116106875626}
   cablePrefab: {fileID: 3702031333117363758, guid: ab31977655502634b82a10d3c3c06d70, type: 3}
   cableThickness: 20
-  activeColor: {r: 0.3987629, g: 0.8207547, b: 0.44619554, a: 1}
+  activeColor: {r: 0.3066038, g: 0.761303, b: 1, a: 1}
   inactiveColor: {r: 0.15294118, g: 0.15294118, b: 0.15294118, a: 1}
   previewColor: {r: 0.15294118, g: 0.15294118, b: 0.15294118, a: 1}
 --- !u!1 &5312106457388521682

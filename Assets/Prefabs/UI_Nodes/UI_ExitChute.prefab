@@ -97,6 +97,9 @@ MonoBehaviour:
   output: {fileID: 0}
   counter: {fileID: 6840333803141358415}
   requiredInputs: 1
+  requiredNodes: []
+  requireAllSpecifiedNodesUsed: 1
+  enableDebugLog: 1
 --- !u!1 &2793464807591277126
 GameObject:
   m_ObjectHideFlags: 0

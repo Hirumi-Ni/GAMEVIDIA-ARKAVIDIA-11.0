@@ -42,14 +42,14 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _EdgeStrength: 2
+    - _EdgeStrength: 4
     - _EdgeWidth: 0.05
-    - _Opacity: 0.95
-    - _Progress: 0
+    - _Opacity: 0.98
+    - _Progress: 0.54
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _EdgeColor: {r: 0.6933962, g: 0.817001, b: 1, a: 1}
+    - _EdgeColor: {r: 0.75, g: 0.84935904, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6044696799411287096

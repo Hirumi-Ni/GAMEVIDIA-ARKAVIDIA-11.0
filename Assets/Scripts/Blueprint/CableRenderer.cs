@@ -89,7 +89,11 @@ public class CableRenderer : MonoBehaviour
         }
 
         if (previewFrom != null)
-            Place(used++, previewFrom.Rect.position, previewEnd, previewColor, false, true);
+        {
+            bool on = previewFrom.Owner != null && previewFrom.Owner.LastOutput;
+            Color col = on ? activeColor : previewColor;
+            Place(used++, previewFrom.Rect.position, previewEnd, col, on, true);
+        }
 
         for (int i = used; i < pool.Count; i++)
             pool[i].enabled = false;
@@ -107,6 +111,6 @@ public class CableRenderer : MonoBehaviour
         var cable = pool[index];
         cable.enabled = true;
         cable.SetPoints(a, b, color, cableThickness, isPreview);
-        cable.SetPulse(pulse);
+        cable.SetStyle(color, pulse);
     }
 }

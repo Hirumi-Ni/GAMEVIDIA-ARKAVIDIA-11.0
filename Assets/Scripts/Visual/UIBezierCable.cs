@@ -7,6 +7,9 @@ public class UIBezierCable : MaskableGraphic
     [SerializeField] private int segments = 20;
     [SerializeField] private float thickness = 6f;
 
+    private static readonly int CableColorId = Shader.PropertyToID("_CableColor");
+    private static readonly int ActiveId = Shader.PropertyToID("_Active");
+
     private Vector2 startLocal;
     private Vector2 endLocal;
     private bool isPreview;
@@ -15,16 +18,17 @@ public class UIBezierCable : MaskableGraphic
     protected override void Awake()
     {
         base.Awake();
-        runtimeMat = new Material(material);  
+        runtimeMat = new Material(material);
         material = runtimeMat;
     }
 
-    public void SetPulse(bool on)
+    // Dipanggil dari CableRenderer: mengatur warna dasar dan kilatan listrik per kabel
+    public void SetStyle(Color col, bool pulse)
     {
-        if (runtimeMat != null) runtimeMat.SetFloat("_Active", on ? 1f : 0f);
+        if (runtimeMat == null) return;
+        runtimeMat.SetColor(CableColorId, col);
+        runtimeMat.SetFloat(ActiveId, pulse ? 1f : 0f);
     }
-
-    public void SetActive(bool on) => material.SetFloat("_Active", on ? 1f : 0f);
 
     public void SetPoints(Vector3 worldA, Vector3 worldB, Color col, float width, bool preview = false)
     {

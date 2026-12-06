@@ -5,9 +5,7 @@ using UnityEngine.EventSystems;
 public class Button : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler
 {
     [Header("Juice Target & Intensity")]
-    [Tooltip("Objek visual yang di-tween (kosongkan untuk memakai GameObject ini sendiri).")]
     [SerializeField] private Transform juiceTarget;
-    [Tooltip("Pengali kekuatan efek juice saat tombol diklik (1 = normal).")]
     [SerializeField, Min(0f)] private float juiceIntensity = 1f;
 
     [Header("Hover Tween")]
@@ -72,10 +70,14 @@ public class Button : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
     public void ExitGame()
     {
         PlayClickJuice();
+
+        PlayerPrefs.DeleteKey("HasPlayed");
+        PlayerPrefs.Save();
+
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-        Application.Quit();
+    Application.Quit();
 #endif
     }
 
@@ -110,6 +112,25 @@ public class Button : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, 
     public void OnPointerDown(PointerEventData eventData)
     {
         PlayClickJuice();
+    }
+
+    public void StartGame()
+    {
+        PlayClickJuice();
+
+        if (PlayerPrefs.GetInt("HasPlayed", 0) == 0)
+        {
+            PlayerPrefs.SetInt("HasPlayed", 1);
+            PlayerPrefs.Save();
+
+            GameSceneManager.Instance.ChangeScene((GameScene)12);
+        }
+        else
+        {
+            GameSceneManager.Instance.ChangeScene((GameScene)1);
+        }
+
+        AudioManager.Instance.PlayAudio(AudioManager.Instance.BUTTON_PRESSED);
     }
 
     public void PlayClickJuice()
